@@ -14,6 +14,8 @@ import {
   FileSearch,
 } from "lucide-react";
 
+import SkillGapAnalysis from "./SkillGapAnalysis";
+
 
 function formatScore(value) {
   return typeof value === "number" && Number.isFinite(value)
@@ -1075,19 +1077,26 @@ export default function Recommendations() {
 
           </div>
 
-
           {recommendations.length > 0 ? (
-            <div className="space-y-5">
+  <div className="space-y-5">
 
-              {recommendations.map((item) => (
-                <RecommendationCard
-                  key={item.job_id}
-                  item={item}
-                />
-              ))}
+    {recommendations.map((item) => (
+      <div key={item.job_id}>
 
-            </div>
-          ) : (
+        <RecommendationCard item={item} />
+
+        <SkillGapAnalysis
+          key={`${candidateId}-${resumeId}-${item.job_id}`}
+          candidateId={candidateId}
+          resumeId={resumeId}
+          jobId={item.job_id}
+        />
+
+      </div>
+    ))}
+
+  </div>
+) : (
             <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
 
               <FileSearch

@@ -878,4 +878,132 @@ Research and technical documentation are available in the `docs/` directory.
 - M2.3 – Job-Resume Matching Agent completed.
 - M2.4 - Matching and Retrieval Evaluation completed.
 
+
+## Milestone 3.1 — Skill Gap Analysis Agent
+
+**Status:** Implemented and technically validated.
+
+The Skill Gap Analysis Agent evaluates a student's extracted resume and structured profile against a selected internship posting. It extends the internship matching and retrieval functionality developed in Milestone 2 by providing evidence-based gap identification and personalized improvement recommendations.
+
+### Implemented Features
+
+- Required and preferred skill gap identification.
+- Technical, soft skill and certification classification.
+- Partial skill evidence assessment.
+- Education and experience requirement analysis.
+- Project evidence and responsibility alignment.
+- Qualification assessment and coverage analysis.
+- Certification and additional eligibility review.
+- Alternative requirement interpretation.
+- Requirement reconciliation to reduce redundant assessments.
+- Employer boilerplate filtering.
+- Priority-based gap classification.
+- Personalized improvement recommendations with actionable steps, expected outcomes and completion evidence.
+- Recorded strengths, analysis coverage and explicit limitations.
+
+### Architecture
+
+The Skill Gap Analysis Agent reuses the existing student profile builder, profile enrichment functionality and student-job comparison engine.
+
+Processing pipeline:
+
+1. Load the selected student profile and processed resume.
+2. Retrieve the selected internship from the internship knowledge base.
+3. Enrich the student profile using available evidence.
+4. Compare the student profile against internship requirements.
+5. Classify skill, education, experience, project, certification, qualification and eligibility gaps.
+6. Reconcile overlapping and alternative requirements.
+7. Generate personalized improvement recommendations.
+8. Return a structured skill gap report.
+
+### API Endpoint
+
+`POST /skill-gap/analyze`
+
+Request fields:
+
+- `candidate_id`
+- `resume_id`
+- `job_id`
+
+The endpoint returns a structured report containing internship details, gap summaries, priority counts, individual gaps, improvement recommendations, recorded strengths, requirement adjustments, component statuses and analysis limitations.
+
+The endpoint validates candidate and resume existence, resume ownership, resume processing status and extraction availability.
+
+### Frontend Integration
+
+The Internship Recommendations page includes an integrated Skill Gap Analysis component for individual internship recommendations.
+
+The interface supports:
+
+- On-demand skill gap analysis.
+- Personalized report summaries.
+- Required and preferred skill alignment.
+- Priority-based filtering.
+- Expandable gap details.
+- Student and internship evidence inspection.
+- Personalized improvement plans.
+- Analysis coverage and limitations.
+- Report visibility controls and reanalysis.
+
+### Evaluation and Testing
+
+The implementation was validated using 18 permanent regression test suites containing 1,273 automated assertions.
+
+| Validation | Result |
+|---|---|
+| Automated regression assertions | 1,273/1,273 passed |
+| Permanent regression suites | 18/18 passed |
+| Backend compilation | Passed |
+| Frontend ESLint | Passed |
+| Frontend production build | Passed |
+| Live API verification | Passed |
+| Browser end-to-end verification | Passed |
+| Dependency consistency | Passed |
+
+### Employer Boilerplate Filtering Case Study
+
+During browser testing, an Adobe software engineering internship was found to contain employer policies, compensation information, promotional content and accessibility notices within its extracted qualification statements.
+
+The qualification filtering mechanism was extended to exclude high-confidence employer boilerplate while preserving genuine candidate requirements.
+
+| Metric | Before correction | After correction |
+|---|---:|---:|
+| Identified gaps | 22 | 12 |
+| Improvement recommendations | 23 | 13 |
+| Incorrectly retained employer statements | 10 | 0 |
+| Genuine qualification statements retained | 9 | 9 |
+| Required skill alignment | 100% | 100% |
+
+The corrected results were verified through both the live API and browser interface.
+
+### Running Regression Tests
+
+From the project root with the Python virtual environment activated:
+
+```powershell
+Get-ChildItem evaluation/test_skill_gap*.py | ForEach-Object {
+    python -m "evaluation.$($_.BaseName)"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Regression failed"
+    }
+}
+```
+
+### Limitations
+
+- Analysis depends on the quality and completeness of extracted resume and internship data.
+- Missing evidence does not necessarily indicate missing ability.
+- Skill alignment measures recorded requirement matches rather than independently verified proficiency.
+- Improvement recommendations use deterministic, evidence-aware logic.
+- Complex natural-language requirements may require manual clarification.
+- Some related qualification assessments may overlap.
+- Rule-based employer boilerplate filtering may not recognize every possible variation.
+- Historical internship postings are not independently verified active vacancies.
+- Regression test success demonstrates tested implementation behavior, not universal semantic accuracy or guaranteed internship selection.
+
+### Next Milestone
+
+Milestone 3.2 — Resume and Cover Letter Customization Agent.
+
 The project is under active development.
