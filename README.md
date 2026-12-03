@@ -1006,4 +1006,245 @@ Get-ChildItem evaluation/test_skill_gap*.py | ForEach-Object {
 
 Milestone 3.2 — Resume and Cover Letter Customization Agent.
 
+
+---
+
+## Milestone 3.2 — Application Customization Agent
+
+### Overview
+
+The Application Customization Agent generates personalized,
+internship-specific resume drafts and cover letters using the
+student's existing resume evidence, profile information, and
+selected internship requirements.
+
+The agent prioritizes relevant qualifications while applying
+factual consistency safeguards to reduce unsupported claims.
+
+### Implemented Features
+
+- Evidence-based resume customization.
+- Required and preferred internship keyword identification.
+- Supported and unsupported keyword classification.
+- Resume section prioritization.
+- Preservation of original experience and project statement order.
+- Controlled resume bullet-point improvement suggestions.
+- Internship-specific cover letter generation.
+- Professional, concise, and enthusiastic cover letter tones.
+- Optional Gemini-assisted customization.
+- Automatic deterministic fallback when AI generation fails
+  or produces an invalid customization plan.
+- Evidence traceability and factual consistency validation.
+- Interactive review, editing, copying, and resetting of
+  generated application materials.
+- Student review acknowledgement.
+
+### Application Customization Architecture
+
+```text
+Student Profile + Extracted Resume + Selected Internship
+                         |
+                         v
+                 Evidence Selection
+                         |
+                         v
+              Internship Keyword Analysis
+                         |
+                         v
+             Deterministic Draft Generation
+                    /             \
+                   v               v
+           Tailored Resume     Cover Letter
+                    \             /
+                         v
+              Optional Gemini Customization
+                         |
+                         v
+              Factual Consistency Validation
+                         |
+                         v
+             Validated Application Materials
+                         |
+                         v
+                Student Review and Editing
+```
+
+If Gemini customization is unavailable or rejected, the agent
+returns validated deterministic application materials.
+
+### Backend Modules
+
+| Module | Responsibility |
+|---|---|
+| `app/application_schema.py` | Application request and response schemas |
+| `app/application_evidence.py` | Resume evidence selection and keyword analysis |
+| `app/resume_customizer.py` | Resume prioritization and controlled bullet improvements |
+| `app/cover_letter_generator.py` | Personalized cover letter generation |
+| `app/application_validator.py` | Factual consistency and evidence validation |
+| `app/application_ai.py` | Controlled Gemini-assisted customization |
+| `app/application_agent.py` | Application generation orchestration |
+| `app/routes/applications.py` | Application generation API endpoint |
+
+### API Endpoint
+
+```http
+POST /applications/generate
+```
+
+Example request:
+
+```json
+{
+  "candidate_id": "<candidate-id>",
+  "resume_id": "<processed-resume-id>",
+  "job_id": "<internship-id>",
+  "tone": "professional",
+  "use_ai": false
+}
+```
+
+Supported cover letter tones:
+
+- `professional`
+- `concise`
+- `enthusiastic`
+
+The response includes:
+
+- Candidate, resume, and internship identifiers.
+- Internship title and company.
+- Generation mode: deterministic or hybrid.
+- Supporting resume evidence.
+- Supported and unsupported internship keywords.
+- Tailored resume sections and improvement suggestions.
+- Generated cover letter.
+- Factual consistency validation results.
+- Generation limitations and review requirements.
+
+### Frontend Integration
+
+The Application Customization interface is integrated into
+individual internship recommendations.
+
+Frontend component:
+
+`frontend/src/components/ApplicationCustomization.jsx`
+
+Students can:
+
+1. Select a recommended internship.
+2. Expand the Application Customization panel.
+3. Choose a cover letter tone.
+4. Optionally enable AI-assisted customization.
+5. Generate a tailored resume and cover letter.
+6. Inspect supporting evidence and improvement suggestions.
+7. Edit, copy, or reset the generated materials.
+8. Acknowledge that the materials have been reviewed.
+
+Manual edits are not automatically revalidated and are
+explicitly identified as unvalidated changes.
+
+### Factual Consistency Safeguards
+
+The application customization pipeline uses extracted resume
+statements and student-provided information as its evidence base.
+
+Safeguards include:
+
+- Evidence identifiers for generated qualification claims.
+- Exclusion of unsupported keywords as established qualifications.
+- Preservation of learning and aspirational contexts.
+- Controlled wording transformations.
+- Preservation of candidate identity.
+- Detection of unsupported achievements, certifications,
+  and proficiency claims in tested scenarios.
+- Validation of generated resume and cover letter content.
+- Deterministic fallback when AI customization fails validation.
+- Mandatory student review requirement in generated responses.
+
+Validation checks consistency with available evidence rather
+than independently verifying the student's qualifications.
+
+### Testing and Evaluation
+
+Backend regression tests:
+
+```bash
+python -m evaluation.test_application_agent
+```
+
+Backend health checks:
+
+```bash
+python -m compileall -q app
+python -m pip check
+```
+
+Frontend verification:
+
+```bash
+cd frontend
+npm run lint
+npm run build
+```
+
+Final evaluation results:
+
+| Evaluation | Result |
+|---|---|
+| Application agent regression tests | 26/26 passed |
+| API request and resource validation tests | 8/8 passed |
+| Combined regression and API tests | 34/34 passed |
+| Backend compilation | Passed |
+| Python dependency health | Passed |
+| Frontend ESLint | Passed |
+| Frontend production build | Passed |
+| Real student resume generation | Passed |
+| Internship-specific cover letter generation | Passed |
+| Simulated hybrid AI customization | Passed |
+| Automatic deterministic fallback | Passed |
+| Browser editing, copying, and resetting | Passed |
+| Student review acknowledgement | Passed |
+| Successful live Gemini hybrid generation | Not yet verified |
+
+The test pass rate represents the executed test cases and
+should not be interpreted as a general accuracy measurement.
+
+### Current Limitations
+
+- Application quality depends on the accuracy and completeness
+  of extracted resume evidence.
+- Extracted resume statements may contain incomplete or
+  fragmented text.
+- Keyword matching and accomplishment selection use
+  conservative heuristics.
+- Keyword mentions do not independently establish proficiency.
+- Cover letter personalization is constrained by available
+  evidence and approved wording transformations.
+- Gemini availability depends on external service conditions.
+- Successful live hybrid generation remains unverified;
+  simulated hybrid generation and fallback behavior were tested.
+- AI-assisted customization may transmit selected resume
+  evidence and internship information to Gemini.
+  Contact information redaction is best-effort.
+- Manual edits are temporary and are not automatically
+  revalidated or persisted.
+- API testing does not exhaustively cover all ownership
+  and resume-processing scenarios.
+- Internship recommendations use historical dataset records,
+  not verified live job vacancies.
+- Students must review all generated materials before submission.
+
+### Implementation Status
+
+Milestone 3.2 feature implementation and local technical
+evaluation are complete within the implemented scope.
+
+No additional Python dependencies or database schema changes
+were required.
+
+The next development milestone is M3.3 —
+Interview Preparation Agent.
+
+
 The project is under active development.

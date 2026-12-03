@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import SkillGapAnalysis from "./SkillGapAnalysis";
-
+import ApplicationCustomization from "./ApplicationCustomization";
 
 function formatScore(value) {
   return typeof value === "number" && Number.isFinite(value)
@@ -23,23 +23,18 @@ function formatScore(value) {
     : "Not evaluated";
 }
 
-
 function formatLabel(value) {
   return String(value ?? "")
     .replaceAll("_", " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
-
 function ScoreDisplay({ label, value, color }) {
-  const available =
-    typeof value === "number" && Number.isFinite(value);
+  const available = typeof value === "number" && Number.isFinite(value);
 
   return (
     <div className="rounded-xl bg-slate-50 p-4">
-      <p className="text-xs font-medium text-slate-500">
-        {label}
-      </p>
+      <p className="text-xs font-medium text-slate-500">{label}</p>
 
       <p className="mt-2 text-2xl font-bold text-slate-900">
         {formatScore(value)}
@@ -58,7 +53,6 @@ function ScoreDisplay({ label, value, color }) {
     </div>
   );
 }
-
 
 function SkillChips({ skills = [], variant = "matched" }) {
   const color =
@@ -80,7 +74,6 @@ function SkillChips({ skills = [], variant = "matched" }) {
   );
 }
 
-
 function RecommendationCard({ item }) {
   const explanation = item.explanation ?? {};
 
@@ -93,14 +86,11 @@ function RecommendationCard({ item }) {
   const requirementNotes = explanation.requirement_notes ?? [];
   const scoreExplanation = explanation.score_explanation ?? {};
 
-  const requiredTechnical =
-    scoreExplanation.required_technical_alignment;
+  const requiredTechnical = scoreExplanation.required_technical_alignment;
 
-  const preferredTechnical =
-    scoreExplanation.preferred_technical_alignment;
+  const preferredTechnical = scoreExplanation.preferred_technical_alignment;
 
-  const technicalFactor =
-    scoreExplanation.technical_evidence_factor;
+  const technicalFactor = scoreExplanation.technical_evidence_factor;
 
   const mandatoryMismatch =
     item.mandatory_eligibility_mismatch === true ||
@@ -110,17 +100,14 @@ function RecommendationCard({ item }) {
 
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-
       {/* Internship information */}
 
       <div className="flex items-start gap-4">
-
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-100 font-bold text-violet-700">
           {item.company?.charAt(0) || "I"}
         </div>
 
         <div className="min-w-0 flex-1">
-
           <p className="text-xs font-semibold text-violet-600">
             Rank #{item.rank}
           </p>
@@ -129,12 +116,9 @@ function RecommendationCard({ item }) {
             {item.job_title}
           </h3>
 
-          <p className="mt-1 font-medium text-slate-600">
-            {item.company}
-          </p>
+          <p className="mt-1 font-medium text-slate-600">{item.company}</p>
 
           <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500">
-
             {item.location && (
               <span className="inline-flex items-center gap-1">
                 <MapPin size={14} />
@@ -153,16 +137,13 @@ function RecommendationCard({ item }) {
                 {item.domain}
               </span>
             )}
-
           </div>
         </div>
       </div>
 
-
       {/* Matching scores */}
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-
         <ScoreDisplay
           label="Compatibility score"
           value={item.compatibility_score}
@@ -174,7 +155,6 @@ function RecommendationCard({ item }) {
           value={item.ranking_score}
           color="bg-violet-500"
         />
-
       </div>
 
       <p className="mt-3 text-xs text-slate-500">
@@ -182,15 +162,13 @@ function RecommendationCard({ item }) {
         {formatScore(
           typeof item.evidence_coverage === "number"
             ? item.evidence_coverage * 100
-            : null
+            : null,
         )}
       </p>
-
 
       {/* Matched required skills */}
 
       <div className="mt-5">
-
         <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-800">
           <CheckCircle2 size={17} className="text-emerald-600" />
           Matched required skills
@@ -203,19 +181,13 @@ function RecommendationCard({ item }) {
             No recognized required skill matches available.
           </p>
         )}
-
       </div>
-
 
       {/* Eligibility warning */}
 
       {mandatoryMismatch && (
         <div className="mt-5 flex items-start gap-3 rounded-xl border border-red-100 bg-red-50 p-4">
-
-          <AlertCircle
-            size={19}
-            className="mt-0.5 shrink-0 text-red-600"
-          />
+          <AlertCircle size={19} className="mt-0.5 shrink-0 text-red-600" />
 
           <div>
             <p className="text-sm font-semibold text-red-800">
@@ -223,23 +195,18 @@ function RecommendationCard({ item }) {
             </p>
 
             <p className="mt-1 text-xs leading-5 text-red-700">
-              Recorded education does not meet the identified
-              mandatory degree requirement. This internship is
-              deprioritized regardless of its numeric ranking score.
-              Verify the original posting before applying.
+              Recorded education does not meet the identified mandatory degree
+              requirement. This internship is deprioritized regardless of its
+              numeric ranking score. Verify the original posting before
+              applying.
             </p>
           </div>
-
         </div>
       )}
 
       {item.eligibility_review_required && !mandatoryMismatch && (
         <div className="mt-5 flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50 p-4">
-
-          <AlertCircle
-            size={19}
-            className="mt-0.5 shrink-0 text-amber-600"
-          />
+          <AlertCircle size={19} className="mt-0.5 shrink-0 text-amber-600" />
 
           <div>
             <p className="text-sm font-semibold text-amber-800">
@@ -247,14 +214,12 @@ function RecommendationCard({ item }) {
             </p>
 
             <p className="mt-1 text-xs leading-5 text-amber-700">
-              Some eligibility requirements remain unresolved.
-              Review the original requirements before applying.
+              Some eligibility requirements remain unresolved. Review the
+              original requirements before applying.
             </p>
           </div>
-
         </div>
       )}
-
 
       {/* Expandable explanation */}
 
@@ -270,20 +235,15 @@ function RecommendationCard({ item }) {
 
         <ChevronDown
           size={19}
-          className={`transition-transform ${
-            expanded ? "rotate-180" : ""
-          }`}
+          className={`transition-transform ${expanded ? "rotate-180" : ""}`}
         />
       </button>
 
-
       {expanded && (
         <div className="mt-5 space-y-5">
-
           {/* Summary */}
 
           <div className="rounded-xl bg-violet-50 p-4">
-
             <h4 className="flex items-center gap-2 text-sm font-bold text-violet-800">
               <Sparkles size={17} />
               Why this recommendation?
@@ -292,15 +252,12 @@ function RecommendationCard({ item }) {
             <p className="mt-2 text-sm leading-6 text-slate-700">
               {explanation.summary || "No explanation available."}
             </p>
-
           </div>
-
 
           {/* Technical alignment */}
 
           {scoreExplanation.technical_alignment_status && (
             <div className="rounded-xl border border-slate-200 p-4">
-
               <h4 className="font-semibold text-slate-900">
                 Technical alignment
               </h4>
@@ -322,7 +279,6 @@ function RecommendationCard({ item }) {
               )}
 
               <div className="mt-4 space-y-4">
-
                 {[
                   {
                     label: "Required technical requirements",
@@ -332,91 +288,83 @@ function RecommendationCard({ item }) {
                     label: "Preferred technical requirements",
                     data: preferredTechnical,
                   },
-                ].map(({ label, data }) => (
+                ].map(
+                  ({ label, data }) =>
+                    data && (
+                      <div key={label}>
+                        <h5 className="text-sm font-semibold text-slate-800">
+                          {label}
+                        </h5>
 
-                  data && (
-                    <div key={label}>
+                        {data.total_requirements > 0 ? (
+                          <>
+                            <p className="mt-2 text-xs text-slate-600">
+                              {data.matched_requirements} of{" "}
+                              {data.total_requirements} requirements matched
+                            </p>
 
-                      <h5 className="text-sm font-semibold text-slate-800">
-                        {label}
-                      </h5>
-
-                      {data.total_requirements > 0 ? (
-                        <>
-                          <p className="mt-2 text-xs text-slate-600">
-                            {data.matched_requirements} of{" "}
-                            {data.total_requirements} requirements matched
-                          </p>
-
-                          <div className="mt-2">
-                            <ScoreDisplay
-                              label="Technical requirement match"
-                              value={
-                                typeof data.match_ratio === "number"
-                                  ? data.match_ratio * 100
-                                  : null
-                              }
-                              color="bg-violet-500"
-                            />
-                          </div>
-
-                          {data.matched_skills?.length > 0 && (
-                            <div className="mt-3">
-                              <p className="mb-2 text-xs font-medium text-slate-600">
-                                Matched technical skills
-                              </p>
-
-                              <SkillChips skills={data.matched_skills} />
-                            </div>
-                          )}
-
-                          {data.missing_requirements?.length > 0 && (
-                            <div className="mt-3">
-                              <p className="mb-2 text-xs font-medium text-slate-600">
-                                Unmatched technical requirements
-                              </p>
-
-                              <SkillChips
-                                skills={data.missing_requirements}
-                                variant="gap"
+                            <div className="mt-2">
+                              <ScoreDisplay
+                                label="Technical requirement match"
+                                value={
+                                  typeof data.match_ratio === "number"
+                                    ? data.match_ratio * 100
+                                    : null
+                                }
+                                color="bg-violet-500"
                               />
                             </div>
-                          )}
-                        </>
-                      ) : (
-                        <p className="mt-2 text-xs text-slate-500">
-                          No resolved technical requirements available
-                          in this category.
-                        </p>
-                      )}
 
-                    </div>
-                  )
-                ))}
+                            {data.matched_skills?.length > 0 && (
+                              <div className="mt-3">
+                                <p className="mb-2 text-xs font-medium text-slate-600">
+                                  Matched technical skills
+                                </p>
 
+                                <SkillChips skills={data.matched_skills} />
+                              </div>
+                            )}
+
+                            {data.missing_requirements?.length > 0 && (
+                              <div className="mt-3">
+                                <p className="mb-2 text-xs font-medium text-slate-600">
+                                  Unmatched technical requirements
+                                </p>
+
+                                <SkillChips
+                                  skills={data.missing_requirements}
+                                  variant="gap"
+                                />
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <p className="mt-2 text-xs text-slate-500">
+                            No resolved technical requirements available in this
+                            category.
+                          </p>
+                        )}
+                      </div>
+                    ),
+                )}
               </div>
-
             </div>
           )}
-
 
           {/* Contextual requirement interpretation */}
 
           {requirementNotes.length > 0 && (
             <div>
-
               <h4 className="mb-3 font-semibold text-slate-900">
                 Requirement interpretation
               </h4>
 
               <div className="space-y-3">
-
                 {requirementNotes.map((note, index) => (
                   <div
                     key={index}
                     className="rounded-xl border border-slate-200 bg-slate-50 p-4"
                   >
-
                     <p className="text-sm font-semibold text-slate-800">
                       {note.type === "future_certification"
                         ? "Future certification: " + note.skill
@@ -432,11 +380,11 @@ function RecommendationCard({ item }) {
                     )}
 
                     {note.type === "alternative_requirement" && (
-                      <p className={`mt-1 text-xs font-medium ${
-                        note.satisfied
-                          ? "text-emerald-700"
-                          : "text-amber-700"
-                      }`}>
+                      <p
+                        className={`mt-1 text-xs font-medium ${
+                          note.satisfied ? "text-emerald-700" : "text-amber-700"
+                        }`}
+                      >
                         {note.satisfied
                           ? "Satisfied"
                           : "No matching option recorded"}
@@ -446,33 +394,23 @@ function RecommendationCard({ item }) {
                     <p className="mt-2 text-sm leading-6 text-slate-600">
                       {note.message}
                     </p>
-
                   </div>
                 ))}
-
               </div>
-
             </div>
           )}
-
 
           {/* Strengths */}
 
           <div>
-
             <h4 className="mb-3 font-semibold text-slate-900">
               Matching strengths
             </h4>
 
             {strengths.length > 0 ? (
               <div className="space-y-2">
-
                 {strengths.map((strength, index) => (
-                  <div
-                    key={index}
-                    className="rounded-xl bg-emerald-50 p-3"
-                  >
-
+                  <div key={index} className="rounded-xl bg-emerald-50 p-3">
                     <p className="text-xs font-semibold text-emerald-700">
                       {formatLabel(strength.component)}
                     </p>
@@ -480,24 +418,19 @@ function RecommendationCard({ item }) {
                     <p className="mt-1 text-sm leading-6 text-slate-700">
                       {strength.message}
                     </p>
-
                   </div>
                 ))}
-
               </div>
             ) : (
               <p className="text-sm text-slate-500">
                 No structured strengths identified.
               </p>
             )}
-
           </div>
-
 
           {/* Skill gaps */}
 
           <div>
-
             <h4 className="mb-3 flex items-center gap-2 font-semibold text-slate-900">
               <Target size={18} className="text-amber-600" />
               Identified skill gaps
@@ -505,13 +438,11 @@ function RecommendationCard({ item }) {
 
             {skillGaps.length > 0 ? (
               <div className="space-y-3">
-
                 {skillGaps.map((gap, index) => (
                   <div
                     key={index}
                     className="rounded-xl border border-amber-100 bg-amber-50/40 p-4"
                   >
-
                     <p className="text-sm font-semibold text-slate-800">
                       {formatLabel(gap.category)}
                     </p>
@@ -520,34 +451,23 @@ function RecommendationCard({ item }) {
                       {formatLabel(gap.priority)} priority
                     </p>
 
-                    <p className="my-3 text-sm text-slate-600">
-                      {gap.message}
-                    </p>
+                    <p className="my-3 text-sm text-slate-600">{gap.message}</p>
 
-                    <SkillChips
-                      skills={gap.skills ?? []}
-                      variant="gap"
-                    />
-
+                    <SkillChips skills={gap.skills ?? []} variant="gap" />
                   </div>
                 ))}
-
               </div>
             ) : (
               <p className="text-sm text-slate-500">
-                No skill gaps identified from the available
-                extracted requirements. This does not establish
-                complete job suitability.
+                No skill gaps identified from the available extracted
+                requirements. This does not establish complete job suitability.
               </p>
             )}
-
           </div>
-
 
           {/* Improvement priorities */}
 
           <div>
-
             <h4 className="mb-3 flex items-center gap-2 font-semibold text-slate-900">
               <TrendingUp size={18} className="text-violet-600" />
               Improvement priorities
@@ -555,13 +475,8 @@ function RecommendationCard({ item }) {
 
             {priorities.length > 0 ? (
               <div className="space-y-3">
-
                 {priorities.map((priority, index) => (
-                  <div
-                    key={index}
-                    className="rounded-xl bg-slate-50 p-4"
-                  >
-
+                  <div key={index} className="rounded-xl bg-slate-50 p-4">
                     <p className="text-xs font-semibold text-violet-700">
                       {formatLabel(priority.priority)} priority
                     </p>
@@ -571,7 +486,6 @@ function RecommendationCard({ item }) {
                     </p>
 
                     <div className="mt-3 flex flex-wrap gap-2">
-
                       {[
                         ...(priority.skills ?? []),
                         ...(priority.activities ?? []),
@@ -584,39 +498,28 @@ function RecommendationCard({ item }) {
                           {formatLabel(value)}
                         </span>
                       ))}
-
                     </div>
-
                   </div>
                 ))}
-
               </div>
             ) : (
               <p className="text-sm text-slate-500">
                 No additional improvement priorities identified.
               </p>
             )}
-
           </div>
-
 
           {/* Eligibility details */}
 
           {eligibilityReviews.length > 0 && (
             <div>
-
               <h4 className="mb-3 font-semibold text-slate-900">
                 Eligibility details
               </h4>
 
               <div className="space-y-3">
-
                 {eligibilityReviews.map((review, index) => (
-                  <div
-                    key={index}
-                    className="rounded-xl bg-amber-50 p-4"
-                  >
-
+                  <div key={index} className="rounded-xl bg-amber-50 p-4">
                     <p className="text-sm font-semibold text-amber-800">
                       {formatLabel(review.component)}
                     </p>
@@ -626,7 +529,6 @@ function RecommendationCard({ item }) {
                     </p>
 
                     <div className="mt-3 flex flex-wrap gap-2">
-
                       {(review.constraints ?? []).map(
                         (constraint, constraintIndex) => (
                           <span
@@ -635,37 +537,29 @@ function RecommendationCard({ item }) {
                           >
                             {formatLabel(constraint)}
                           </span>
-                        )
+                        ),
                       )}
-
                     </div>
-
                   </div>
                 ))}
-
               </div>
-
             </div>
           )}
-
 
           {/* Evidence limitations */}
 
           {warnings.length > 0 && (
             <div>
-
               <h4 className="mb-3 font-semibold text-slate-900">
                 Evidence limitations
               </h4>
 
               <div className="space-y-2">
-
                 {warnings.map((warning, index) => (
                   <div
                     key={index}
                     className="flex items-start gap-2 rounded-xl bg-slate-50 p-3"
                   >
-
                     <Info
                       size={16}
                       className="mt-0.5 shrink-0 text-slate-500"
@@ -674,22 +568,16 @@ function RecommendationCard({ item }) {
                     <p className="text-sm leading-6 text-slate-600">
                       {warning.message}
                     </p>
-
                   </div>
                 ))}
-
               </div>
-
             </div>
           )}
-
         </div>
       )}
-
     </article>
   );
 }
-
 
 export default function Recommendations() {
   const [loading, setLoading] = useState(false);
@@ -704,22 +592,17 @@ export default function Recommendations() {
 
   const canGenerate = Boolean(candidateId && resumeId);
 
-
   useEffect(() => {
     return () => {
       controllerRef.current?.abort();
     };
   }, []);
 
-
   async function generateRecommendations() {
-
     if (loading || controllerRef.current) return;
 
     if (!canGenerate) {
-      setError(
-        "Create your student profile and upload a resume first."
-      );
+      setError("Create your student profile and upload a resume first.");
       return;
     }
 
@@ -732,58 +615,46 @@ export default function Recommendations() {
     setResult(null);
 
     try {
+      const response = await fetch("/api/recommendations/generate", {
+        method: "POST",
 
-      const response = await fetch(
-        "/api/recommendations/generate",
-        {
-          method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
 
-          headers: {
-            "Content-Type": "application/json",
-          },
+        body: JSON.stringify({
+          candidate_id: candidateId,
+          resume_id: resumeId,
+          top_k: topK,
+        }),
 
-          body: JSON.stringify({
-            candidate_id: candidateId,
-            resume_id: resumeId,
-            top_k: topK,
-          }),
-
-          signal: controller.signal,
-        }
-      );
+        signal: controller.signal,
+      });
 
       const data = await response.json().catch(() => null);
 
       if (!response.ok) {
-
         throw new Error(
           typeof data?.detail === "string"
             ? data.detail
-            : `Recommendation request failed (${response.status}).`
+            : `Recommendation request failed (${response.status}).`,
         );
-
       }
 
       if (!Array.isArray(data?.recommendations)) {
         throw new Error(
-          "The recommendation service returned an invalid response."
+          "The recommendation service returned an invalid response.",
         );
       }
 
       if (!controller.signal.aborted) {
         setResult(data);
       }
-
     } catch (err) {
-
       if (!controller.signal.aborted) {
-        setError(
-          err.message || "Unable to generate recommendations."
-        );
+        setError(err.message || "Unable to generate recommendations.");
       }
-
     } finally {
-
       if (controllerRef.current === controller) {
         controllerRef.current = null;
       }
@@ -791,23 +662,17 @@ export default function Recommendations() {
       if (!controller.signal.aborted) {
         setLoading(false);
       }
-
     }
-
   }
-
 
   const recommendations = result?.recommendations ?? [];
   const statistics = result?.ranking_statistics ?? {};
 
-
   return (
     <section className="mx-auto max-w-5xl">
-
       {/* Page header */}
 
       <div className="mb-7">
-
         <div className="mb-4 inline-flex rounded-2xl bg-violet-100 p-4 text-violet-600">
           <BriefcaseBusiness size={30} />
         </div>
@@ -817,57 +682,43 @@ export default function Recommendations() {
         </h2>
 
         <p className="mt-2 text-slate-500">
-          Discover internship opportunities aligned with your
-          resume, skills, education, experience and projects.
+          Discover internship opportunities aligned with your resume, skills,
+          education, experience and projects.
         </p>
-
       </div>
-
 
       {/* Historical dataset disclaimer */}
 
       <div className="mb-6 flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4">
-
-        <Info
-          size={20}
-          className="mt-0.5 shrink-0 text-blue-600"
-        />
+        <Info size={20} className="mt-0.5 shrink-0 text-blue-600" />
 
         <div>
-
           <p className="text-sm font-semibold text-blue-800">
             Sample internship knowledge base
           </p>
 
           <p className="mt-1 text-sm leading-6 text-blue-700">
-            Recommendations are generated from historical
-            internship postings for matching and evaluation.
-            These are not verified active vacancies.
+            Recommendations are generated from historical internship postings
+            for matching and evaluation. These are not verified active
+            vacancies.
           </p>
-
         </div>
-
       </div>
-
 
       {/* Generation controls */}
 
       <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-
         <h3 className="text-lg font-bold text-slate-900">
           Find your internship matches
         </h3>
 
         <p className="mt-2 text-sm leading-6 text-slate-500">
-          Our recommendation engine retrieves relevant roles,
-          evaluates resume compatibility and identifies
-          potential skill gaps.
+          Our recommendation engine retrieves relevant roles, evaluates resume
+          compatibility and identifies potential skill gaps.
         </p>
 
         <div className="mt-5 flex flex-wrap items-end gap-4">
-
           <div>
-
             <label
               htmlFor="recommendation-count"
               className="mb-2 block text-sm font-medium text-slate-700"
@@ -879,19 +730,14 @@ export default function Recommendations() {
               id="recommendation-count"
               value={topK}
               disabled={loading}
-              onChange={(event) =>
-                setTopK(Number(event.target.value))
-              }
+              onChange={(event) => setTopK(Number(event.target.value))}
               className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700"
             >
-
               <option value={5}>5 recommendations</option>
               <option value={10}>10 recommendations</option>
               <option value={15}>15 recommendations</option>
               <option value={20}>20 recommendations</option>
-
             </select>
-
           </div>
 
           <button
@@ -900,33 +746,23 @@ export default function Recommendations() {
             disabled={loading || !canGenerate}
             className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 font-semibold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-
             {loading ? (
-              <LoaderCircle
-                size={19}
-                className="animate-spin"
-              />
+              <LoaderCircle size={19} className="animate-spin" />
             ) : (
               <Sparkles size={19} />
             )}
 
-            {loading
-              ? "Generating..."
-              : "Generate Recommendations"}
-
+            {loading ? "Generating..." : "Generate Recommendations"}
           </button>
-
         </div>
 
         {!canGenerate && (
           <p className="mt-4 text-sm text-amber-700">
-            Complete your student profile and upload and analyze
-            your resume before generating recommendations.
+            Complete your student profile and upload and analyze your resume
+            before generating recommendations.
           </p>
         )}
-
       </div>
-
 
       {/* Loading state */}
 
@@ -935,7 +771,6 @@ export default function Recommendations() {
           role="status"
           className="rounded-2xl border border-violet-100 bg-white px-6 py-12 text-center"
         >
-
           <LoaderCircle
             size={38}
             className="mx-auto animate-spin text-violet-600"
@@ -946,17 +781,15 @@ export default function Recommendations() {
           </h3>
 
           <p className="mt-2 text-sm text-slate-500">
-            Retrieving relevant internships, comparing resume
-            evidence and generating explanations.
+            Retrieving relevant internships, comparing resume evidence and
+            generating explanations.
           </p>
 
           <p className="mt-2 text-xs text-slate-400">
             This may take several seconds or longer.
           </p>
-
         </div>
       )}
-
 
       {/* Error state */}
 
@@ -965,57 +798,40 @@ export default function Recommendations() {
           role="alert"
           className="mb-6 flex items-start gap-3 rounded-xl border border-red-100 bg-red-50 p-5 text-red-700"
         >
-
           <AlertCircle size={20} className="shrink-0" />
 
           <div>
+            <p className="font-semibold">Unable to generate recommendations</p>
 
-            <p className="font-semibold">
-              Unable to generate recommendations
-            </p>
-
-            <p className="mt-2 text-sm">
-              {error}
-            </p>
-
+            <p className="mt-2 text-sm">{error}</p>
           </div>
-
         </div>
       )}
-
 
       {/* Initial empty state */}
 
       {!loading && !result && !error && (
         <div className="rounded-3xl border border-slate-200 bg-white px-6 py-14 text-center shadow-sm">
-
-          <FileSearch
-            size={42}
-            className="mx-auto text-violet-500"
-          />
+          <FileSearch size={42} className="mx-auto text-violet-500" />
 
           <h3 className="mt-5 text-xl font-bold text-slate-900">
             Your internship matches will appear here
           </h3>
 
           <p className="mt-3 text-sm text-slate-500">
-            Generate recommendations to explore personalized
-            matches and resume improvement opportunities.
+            Generate recommendations to explore personalized matches and resume
+            improvement opportunities.
           </p>
-
         </div>
       )}
-
 
       {/* Recommendation results */}
 
       {result && !loading && (
         <div>
-
           {/* Statistics */}
 
           <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
             {[
               {
                 label: "Internships evaluated",
@@ -1038,71 +854,61 @@ export default function Recommendations() {
                 key={stat.label}
                 className="rounded-2xl border border-slate-200 bg-white p-5"
               >
-
-                <p className="text-sm text-slate-500">
-                  {stat.label}
-                </p>
+                <p className="text-sm text-slate-500">{stat.label}</p>
 
                 <p className="mt-2 text-3xl font-bold text-violet-600">
                   {stat.value}
                 </p>
-
               </div>
             ))}
-
           </div>
-
 
           {/* Score interpretation */}
 
           <div className="mb-6 rounded-xl bg-slate-100 p-4 text-xs leading-6 text-slate-600">
-
             <p>
-              <strong>Compatibility score:</strong>{" "}
-              Alignment across evaluated matching evidence.
+              <strong>Compatibility score:</strong> Alignment across evaluated
+              matching evidence.
             </p>
 
             <p>
-              <strong>Ranking score:</strong>{" "}
-              Compatibility adjusted for evidence coverage
-              and technical alignment. Mandatory eligibility
-              mismatches are deprioritized before numeric
-              ranking scores are compared.
+              <strong>Ranking score:</strong> Compatibility adjusted for
+              evidence coverage and technical alignment. Mandatory eligibility
+              mismatches are deprioritized before numeric ranking scores are
+              compared.
             </p>
 
             <p>
-              Scores are matching indicators, not probabilities
-              of selection or guarantees of eligibility.
+              Scores are matching indicators, not probabilities of selection or
+              guarantees of eligibility.
             </p>
-
           </div>
 
           {recommendations.length > 0 ? (
-  <div className="space-y-5">
+            <div className="space-y-5">
+              {recommendations.map((item) => (
+                <div key={item.job_id}>
+                  <RecommendationCard item={item} />
 
-    {recommendations.map((item) => (
-      <div key={item.job_id}>
+                  <SkillGapAnalysis
+                    key={`${candidateId}-${resumeId}-${item.job_id}`}
+                    candidateId={candidateId}
+                    resumeId={resumeId}
+                    jobId={item.job_id}
+                  />
 
-        <RecommendationCard item={item} />
-
-        <SkillGapAnalysis
-          key={`${candidateId}-${resumeId}-${item.job_id}`}
-          candidateId={candidateId}
-          resumeId={resumeId}
-          jobId={item.job_id}
-        />
-
-      </div>
-    ))}
-
-  </div>
-) : (
+                  <ApplicationCustomization
+                    key={`application-${candidateId}-${resumeId}-${item.job_id}`}
+                    candidateId={candidateId}
+                    resumeId={resumeId}
+                    jobId={item.job_id}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
             <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-
-              <FileSearch
-                size={36}
-                className="mx-auto text-slate-400"
-              />
+              <FileSearch size={36} className="mx-auto text-slate-400" />
 
               <h3 className="mt-4 font-bold text-slate-800">
                 No recommendations found
@@ -1111,13 +917,10 @@ export default function Recommendations() {
               <p className="mt-2 text-sm text-slate-500">
                 Review your resume information and try again.
               </p>
-
             </div>
           )}
-
         </div>
       )}
-
     </section>
   );
 }

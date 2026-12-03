@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI
 
 from .database import Base, engine
@@ -8,6 +9,7 @@ from .routes import (
     resumes,
     recommendations,
     skill_gap,
+    applications,
 )
 
 
@@ -28,12 +30,13 @@ app.include_router(students.router)
 app.include_router(resumes.router)
 app.include_router(recommendations.router)
 app.include_router(skill_gap.router)
+app.include_router(applications.router)
 
 
 @app.get("/")
 def home():
     return {
         "message": "AI Career Companion API is running",
-        "milestone": "M3.1 - Skill Gap Analysis Agent",
+        "milestone": "M3.2 - Application Customization Agent",
         "status": "success",
     }
