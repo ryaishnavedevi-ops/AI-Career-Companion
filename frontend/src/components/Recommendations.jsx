@@ -16,6 +16,7 @@ import {
 
 import SkillGapAnalysis from "./SkillGapAnalysis";
 import ApplicationCustomization from "./ApplicationCustomization";
+import InterviewPreparation from "./InterviewPreparation";
 
 function formatScore(value) {
   return typeof value === "number" && Number.isFinite(value)
@@ -899,6 +900,13 @@ export default function Recommendations() {
 
                   <ApplicationCustomization
                     key={`application-${candidateId}-${resumeId}-${item.job_id}`}
+                    candidateId={candidateId}
+                    resumeId={resumeId}
+                    jobId={item.job_id}
+                  />
+
+                  <InterviewPreparation
+                    key={`interview-${candidateId}-${resumeId}-${item.job_id}`}
                     candidateId={candidateId}
                     resumeId={resumeId}
                     jobId={item.job_id}

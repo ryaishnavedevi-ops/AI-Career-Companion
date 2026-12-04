@@ -1248,3 +1248,63 @@ Interview Preparation Agent.
 
 
 The project is under active development.
+
+## M3.3 - Interview Preparation Agent
+
+The Interview Preparation Agent generates personalized interview
+questions and revision plans using the student profile, resume,
+selected internship, job requirements, and identified skill gaps.
+
+### Features
+
+- Technical, resume-based, project-based, role-specific,
+  and HR/general interview questions.
+- Beginner, intermediate, and advanced difficulty levels.
+- Configurable question count from 5 to 30.
+- Personalized answer guidance and preparation steps.
+- Prioritized revision topics, concepts, and practice tasks.
+- Supporting evidence and structural response validation.
+- Alternative skill requirement handling.
+- Optional Gemini-assisted ordering with deterministic fallback.
+- Responsive React interface with category and priority filters.
+
+### API Endpoint
+
+POST /interviews/generate
+
+Request fields:
+
+- candidate_id
+- resume_id
+- job_id
+- difficulty (default: intermediate)
+- question_count (default: 15)
+- use_ai (default: false)
+
+### Testing and Evaluation
+
+- Permanent regression tests: 41/41 passed.
+- Browser functional checks: 15/15 passed.
+- Backend compilation and dependency checks: passed.
+- Frontend ESLint and production build: passed.
+- Mobile responsiveness: manually verified.
+- Simulated AI enhancement and fallback: passed.
+
+Run the regression suite:
+
+```bash
+python -m evaluation.test_interview_agent
+```
+
+### Limitations
+
+- Questions are personalized practice questions, not verified
+  employer interview questions.
+- Historical internship availability is not guaranteed.
+- Structural validation does not establish semantic accuracy
+  or independently verified student proficiency.
+- Some technical guidance and revision tasks remain generic
+  or repetitive.
+- Live Gemini enhancement remains unverified.
+- Generated results are session-based.
+- Interactive mock interviews are deferred optional features.

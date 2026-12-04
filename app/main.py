@@ -12,6 +12,15 @@ from .routes import (
     applications,
 )
 
+from app.routes import (
+    students,
+    resumes,
+    recommendations,
+    skill_gap,
+    applications,
+    interviews,
+)
+
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -31,6 +40,7 @@ app.include_router(resumes.router)
 app.include_router(recommendations.router)
 app.include_router(skill_gap.router)
 app.include_router(applications.router)
+app.include_router(interviews.router)
 
 
 @app.get("/")
