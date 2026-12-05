@@ -21,6 +21,7 @@ import ResumeUpload from "./components/ResumeUpload";
 
 import Skills from "./components/Skills";
 import Recommendations from "./components/Recommendations";
+import CareerAssistant from "./components/CareerAssistant";
 
 const navigation = [
   { name: "Dashboard", icon: LayoutDashboard },
@@ -28,6 +29,7 @@ const navigation = [
   { name: "My Resume", icon: FileText },
   { name: "My Skills", icon: BrainCircuit },
   { name: "Recommendations", icon: BriefcaseBusiness },
+  { name: "AI Career Assistant", icon: Sparkles },
   { name: "Career Tools", icon: BriefcaseBusiness, comingSoon: true },
 ];
 
@@ -293,6 +295,8 @@ function App() {
             <Skills />
           ) : activePage === "Recommendations" ? (
             <Recommendations />
+          ) : activePage === "AI Career Assistant" ? (
+            <CareerAssistant />
           ) : (
             <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm md:p-12">
               <div className="mb-5 inline-flex rounded-2xl bg-violet-50 p-4 text-violet-600">

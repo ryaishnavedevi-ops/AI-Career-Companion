@@ -1,0 +1,1474 @@
+[
+    {
+        "profile_id": "P01",
+        "profile_name": "AI and Machine Learning Student",
+        "competency_level": "strong",
+        "expected_domains": [
+            "Artificial Intelligence and Machine Learning",
+            "Data Science"
+        ],
+        "evaluation_notes": "Specialized hardware or advanced research requirements may remain unmatched.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P01",
+            "resume_id": "evaluation-resume-P01",
+            "professional_summary": "AI and Machine Learning Student",
+            "location": null,
+            "skills": [
+                "Python",
+                "Machine Learning",
+                "Artificial Intelligence",
+                "TensorFlow",
+                "Scikit-learn",
+                "Pandas",
+                "NumPy",
+                "Statistics",
+                "Data Analysis",
+                "Communication",
+                "Problem-Solving"
+            ],
+            "explicit_skills": [
+                "Python",
+                "Machine Learning",
+                "Artificial Intelligence",
+                "TensorFlow",
+                "Scikit-learn",
+                "Pandas",
+                "NumPy",
+                "Statistics",
+                "Data Analysis",
+                "Communication",
+                "Problem-Solving"
+            ],
+            "inferred_skills": [],
+            "skill_records": [
+                {
+                    "category": "Evaluation Skills",
+                    "skills": [
+                        "Python",
+                        "Machine Learning",
+                        "Artificial Intelligence",
+                        "TensorFlow",
+                        "Scikit-learn",
+                        "Pandas",
+                        "NumPy",
+                        "Statistics",
+                        "Data Analysis",
+                        "Communication",
+                        "Problem-Solving"
+                    ]
+                }
+            ],
+            "skill_evidence": [
+                {
+                    "skill": "Python",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Machine Learning Classification System"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Image Classification Application"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Machine Learning",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Artificial Intelligence",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "TensorFlow",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Image Classification Application"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Scikit-learn",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Machine Learning Classification System"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Pandas",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Machine Learning Classification System"
+                        }
+                    ]
+                },
+                {
+                    "skill": "NumPy",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Machine Learning Classification System"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Statistics",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Data Analysis",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Communication",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Problem-Solving",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                }
+            ],
+            "education": [
+                {
+                    "qualification": "Bachelor of Science in Computer Science (Artificial Intelligence and Machine Learning)",
+                    "dates": "August 2023 - May 2027",
+                    "institution": "Synthetic Evaluation University",
+                    "result": ""
+                }
+            ],
+            "experience": [],
+            "projects": [
+                {
+                    "title": "Machine Learning Classification System",
+                    "category": "Academic Project",
+                    "technologies": [
+                        "Python",
+                        "Scikit-learn",
+                        "Pandas",
+                        "NumPy"
+                    ],
+                    "description": [
+                        "Performed data preprocessing.",
+                        "Trained classification models.",
+                        "Evaluated machine learning models.",
+                        "Analyzed prediction performance."
+                    ],
+                    "link": ""
+                },
+                {
+                    "title": "Image Classification Application",
+                    "category": "Academic Project",
+                    "technologies": [
+                        "Python",
+                        "TensorFlow"
+                    ],
+                    "description": [
+                        "Trained image classification models.",
+                        "Evaluated model performance.",
+                        "Developed a classification application."
+                    ],
+                    "link": ""
+                }
+            ],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 11,
+                "explicit_skills": 11,
+                "inferred_skills": 0,
+                "education_records": 1,
+                "experience_records": 0,
+                "projects": 2,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    },
+    {
+        "profile_id": "P02",
+        "profile_name": "Frontend Development Student",
+        "competency_level": "strong",
+        "expected_domains": [
+            "Frontend Development",
+            "Web Development",
+            "Full Stack Development",
+            "Software Development"
+        ],
+        "evaluation_notes": "Relevant frontend roles may appear under broader software development domains.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P02",
+            "resume_id": "evaluation-resume-P02",
+            "professional_summary": "Frontend Development Student",
+            "location": null,
+            "skills": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "React",
+                "Git",
+                "REST APIs",
+                "Communication",
+                "Problem-Solving"
+            ],
+            "explicit_skills": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "React",
+                "Git",
+                "REST APIs",
+                "Communication",
+                "Problem-Solving"
+            ],
+            "inferred_skills": [],
+            "skill_records": [
+                {
+                    "category": "Evaluation Skills",
+                    "skills": [
+                        "HTML",
+                        "CSS",
+                        "JavaScript",
+                        "React",
+                        "Git",
+                        "REST APIs",
+                        "Communication",
+                        "Problem-Solving"
+                    ]
+                }
+            ],
+            "skill_evidence": [
+                {
+                    "skill": "HTML",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "React Web Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "CSS",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "React Web Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "JavaScript",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "React Web Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "React",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "React Web Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Git",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "REST APIs",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "React Web Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Communication",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Problem-Solving",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                }
+            ],
+            "education": [
+                {
+                    "qualification": "Bachelor of Science in Computer Science",
+                    "dates": "August 2023 - May 2027",
+                    "institution": "Synthetic Evaluation University",
+                    "result": ""
+                }
+            ],
+            "experience": [
+                {
+                    "company": "Synthetic Evaluation Organization",
+                    "details": "June 2026 - August 2026",
+                    "role": "Frontend Developer Intern",
+                    "duration": "2 Months",
+                    "responsibilities": [
+                        "Developed React user interfaces.",
+                        "Implemented responsive web pages.",
+                        "Integrated REST APIs."
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "title": "React Web Dashboard",
+                    "category": "Frontend Development",
+                    "technologies": [
+                        "HTML",
+                        "CSS",
+                        "JavaScript",
+                        "React",
+                        "REST APIs"
+                    ],
+                    "description": [
+                        "Developed a responsive web application.",
+                        "Implemented user interface components.",
+                        "Integrated REST APIs.",
+                        "Performed software testing and debugging."
+                    ],
+                    "link": ""
+                }
+            ],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 8,
+                "explicit_skills": 8,
+                "inferred_skills": 0,
+                "education_records": 1,
+                "experience_records": 1,
+                "projects": 1,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    },
+    {
+        "profile_id": "P03",
+        "profile_name": "Data Analytics Student",
+        "competency_level": "strong",
+        "expected_domains": [
+            "Data Analytics",
+            "Data Science",
+            "IT Business Analysis"
+        ],
+        "evaluation_notes": "Expected analytics relevance, but not advanced machine learning suitability.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P03",
+            "resume_id": "evaluation-resume-P03",
+            "professional_summary": "Data Analytics Student",
+            "location": null,
+            "skills": [
+                "Python",
+                "SQL",
+                "Microsoft Excel",
+                "Power BI",
+                "Pandas",
+                "Data Analysis",
+                "Data Visualization",
+                "Statistics",
+                "Analytical Skills",
+                "Communication"
+            ],
+            "explicit_skills": [
+                "Python",
+                "SQL",
+                "Microsoft Excel",
+                "Power BI",
+                "Pandas",
+                "Data Analysis",
+                "Data Visualization",
+                "Statistics",
+                "Analytical Skills",
+                "Communication"
+            ],
+            "inferred_skills": [],
+            "skill_records": [
+                {
+                    "category": "Evaluation Skills",
+                    "skills": [
+                        "Python",
+                        "SQL",
+                        "Microsoft Excel",
+                        "Power BI",
+                        "Pandas",
+                        "Data Analysis",
+                        "Data Visualization",
+                        "Statistics",
+                        "Analytical Skills",
+                        "Communication"
+                    ]
+                }
+            ],
+            "skill_evidence": [
+                {
+                    "skill": "Python",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Sales Analytics Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "SQL",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Sales Analytics Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Microsoft Excel",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Sales Analytics Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Power BI",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Sales Analytics Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Pandas",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Sales Analytics Dashboard"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Data Analysis",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Data Visualization",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Statistics",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Analytical Skills",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Communication",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                }
+            ],
+            "education": [
+                {
+                    "qualification": "Bachelor of Science in Data Analytics",
+                    "dates": "August 2023 - May 2027",
+                    "institution": "Synthetic Evaluation University",
+                    "result": ""
+                }
+            ],
+            "experience": [],
+            "projects": [
+                {
+                    "title": "Sales Analytics Dashboard",
+                    "category": "Data Analytics",
+                    "technologies": [
+                        "Python",
+                        "SQL",
+                        "Pandas",
+                        "Microsoft Excel",
+                        "Power BI"
+                    ],
+                    "description": [
+                        "Performed data cleaning and preprocessing.",
+                        "Conducted exploratory data analysis.",
+                        "Created data visualizations.",
+                        "Developed business analytics dashboards."
+                    ],
+                    "link": ""
+                }
+            ],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 10,
+                "explicit_skills": 10,
+                "inferred_skills": 0,
+                "education_records": 1,
+                "experience_records": 0,
+                "projects": 1,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    },
+    {
+        "profile_id": "P04",
+        "profile_name": "Software Engineering Student",
+        "competency_level": "intermediate",
+        "expected_domains": [
+            "Software Development",
+            "Full Stack Development"
+        ],
+        "evaluation_notes": "Expected general software development matches. No professional experience is claimed.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P04",
+            "resume_id": "evaluation-resume-P04",
+            "professional_summary": "Software Engineering Student",
+            "location": null,
+            "skills": [
+                "Java",
+                "Python",
+                "Programming",
+                "Object-Oriented Programming",
+                "Data Structures",
+                "Algorithms",
+                "Git",
+                "REST APIs",
+                "Problem-Solving",
+                "Teamwork"
+            ],
+            "explicit_skills": [
+                "Java",
+                "Python",
+                "Programming",
+                "Object-Oriented Programming",
+                "Data Structures",
+                "Algorithms",
+                "Git",
+                "REST APIs",
+                "Problem-Solving",
+                "Teamwork"
+            ],
+            "inferred_skills": [],
+            "skill_records": [
+                {
+                    "category": "Evaluation Skills",
+                    "skills": [
+                        "Java",
+                        "Python",
+                        "Programming",
+                        "Object-Oriented Programming",
+                        "Data Structures",
+                        "Algorithms",
+                        "Git",
+                        "REST APIs",
+                        "Problem-Solving",
+                        "Teamwork"
+                    ]
+                }
+            ],
+            "skill_evidence": [
+                {
+                    "skill": "Java",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Library Management Application"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Python",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Programming",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Object-Oriented Programming",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Data Structures",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Algorithms",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Git",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Library Management Application"
+                        }
+                    ]
+                },
+                {
+                    "skill": "REST APIs",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Library Management Application"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Problem-Solving",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Teamwork",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                }
+            ],
+            "education": [
+                {
+                    "qualification": "Bachelor of Engineering in Software Engineering",
+                    "dates": "August 2023 - May 2027",
+                    "institution": "Synthetic Evaluation University",
+                    "result": ""
+                }
+            ],
+            "experience": [],
+            "projects": [
+                {
+                    "title": "Library Management Application",
+                    "category": "Software Development",
+                    "technologies": [
+                        "Java",
+                        "Git",
+                        "REST APIs"
+                    ],
+                    "description": [
+                        "Developed a software application.",
+                        "Implemented backend application logic.",
+                        "Integrated REST APIs.",
+                        "Performed software testing and debugging."
+                    ],
+                    "link": ""
+                }
+            ],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 10,
+                "explicit_skills": 10,
+                "inferred_skills": 0,
+                "education_records": 1,
+                "experience_records": 0,
+                "projects": 1,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    },
+    {
+        "profile_id": "P05",
+        "profile_name": "Cybersecurity Student",
+        "competency_level": "intermediate",
+        "expected_domains": [
+            "Cybersecurity",
+            "Networking and IT Infrastructure",
+            "Information Technology"
+        ],
+        "evaluation_notes": "Security clearance and citizenship are unknown.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P05",
+            "resume_id": "evaluation-resume-P05",
+            "professional_summary": "Cybersecurity Student",
+            "location": null,
+            "skills": [
+                "Cybersecurity",
+                "Linux",
+                "Networking",
+                "Python",
+                "Wireshark",
+                "Incident Response",
+                "Problem-Solving",
+                "Attention to Detail"
+            ],
+            "explicit_skills": [
+                "Cybersecurity",
+                "Linux",
+                "Networking",
+                "Python",
+                "Wireshark",
+                "Incident Response",
+                "Problem-Solving",
+                "Attention to Detail"
+            ],
+            "inferred_skills": [],
+            "skill_records": [
+                {
+                    "category": "Evaluation Skills",
+                    "skills": [
+                        "Cybersecurity",
+                        "Linux",
+                        "Networking",
+                        "Python",
+                        "Wireshark",
+                        "Incident Response",
+                        "Problem-Solving",
+                        "Attention to Detail"
+                    ]
+                }
+            ],
+            "skill_evidence": [
+                {
+                    "skill": "Cybersecurity",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Linux",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Network Security Monitoring Lab"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Networking",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Python",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Network Security Monitoring Lab"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Wireshark",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Network Security Monitoring Lab"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Incident Response",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Problem-Solving",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Attention to Detail",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                }
+            ],
+            "education": [
+                {
+                    "qualification": "Bachelor of Science in Cybersecurity",
+                    "dates": "August 2023 - May 2027",
+                    "institution": "Synthetic Evaluation University",
+                    "result": ""
+                }
+            ],
+            "experience": [],
+            "projects": [
+                {
+                    "title": "Network Security Monitoring Lab",
+                    "category": "Cybersecurity",
+                    "technologies": [
+                        "Linux",
+                        "Wireshark",
+                        "Python"
+                    ],
+                    "description": [
+                        "Performed network security monitoring.",
+                        "Analyzed network traffic.",
+                        "Conducted vulnerability assessments.",
+                        "Practiced incident response procedures."
+                    ],
+                    "link": ""
+                }
+            ],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 8,
+                "explicit_skills": 8,
+                "inferred_skills": 0,
+                "education_records": 1,
+                "experience_records": 0,
+                "projects": 1,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    },
+    {
+        "profile_id": "P06",
+        "profile_name": "UI UX Design Student",
+        "competency_level": "strong",
+        "expected_domains": [
+            "UI/UX Design"
+        ],
+        "evaluation_notes": "Expected UI/UX matches rather than programming-intensive development roles.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P06",
+            "resume_id": "evaluation-resume-P06",
+            "professional_summary": "UI UX Design Student",
+            "location": null,
+            "skills": [
+                "Figma",
+                "Prototyping",
+                "Wireframing",
+                "User Research",
+                "UI Design",
+                "UX Design",
+                "Communication",
+                "Collaboration"
+            ],
+            "explicit_skills": [
+                "Figma",
+                "Prototyping",
+                "Wireframing",
+                "User Research",
+                "UI Design",
+                "UX Design",
+                "Communication",
+                "Collaboration"
+            ],
+            "inferred_skills": [],
+            "skill_records": [
+                {
+                    "category": "Evaluation Skills",
+                    "skills": [
+                        "Figma",
+                        "Prototyping",
+                        "Wireframing",
+                        "User Research",
+                        "UI Design",
+                        "UX Design",
+                        "Communication",
+                        "Collaboration"
+                    ]
+                }
+            ],
+            "skill_evidence": [
+                {
+                    "skill": "Figma",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Mobile User Experience Design"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Prototyping",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Mobile User Experience Design"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Wireframing",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        },
+                        {
+                            "source": "project_technology",
+                            "detail": "Mobile User Experience Design"
+                        }
+                    ]
+                },
+                {
+                    "skill": "User Research",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "UI Design",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "UX Design",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Communication",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Collaboration",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                }
+            ],
+            "education": [
+                {
+                    "qualification": "Bachelor of Design in Interaction Design",
+                    "dates": "August 2023 - May 2027",
+                    "institution": "Synthetic Evaluation University",
+                    "result": ""
+                }
+            ],
+            "experience": [],
+            "projects": [
+                {
+                    "title": "Mobile User Experience Design",
+                    "category": "UI/UX Design",
+                    "technologies": [
+                        "Figma",
+                        "Prototyping",
+                        "Wireframing"
+                    ],
+                    "description": [
+                        "Conducted user research.",
+                        "Created interface wireframes.",
+                        "Developed interactive prototypes.",
+                        "Designed user interfaces."
+                    ],
+                    "link": ""
+                }
+            ],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 8,
+                "explicit_skills": 8,
+                "inferred_skills": 0,
+                "education_records": 1,
+                "experience_records": 0,
+                "projects": 1,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    },
+    {
+        "profile_id": "P07",
+        "profile_name": "Beginner Programming Student",
+        "competency_level": "beginner",
+        "expected_domains": [
+            "Software Development",
+            "Web Development",
+            "Information Technology"
+        ],
+        "evaluation_notes": "Limited skills and no project or experience evidence. Strong compatibility is not assumed.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P07",
+            "resume_id": "evaluation-resume-P07",
+            "professional_summary": "Beginner Programming Student",
+            "location": null,
+            "skills": [
+                "Python",
+                "HTML",
+                "CSS",
+                "Communication",
+                "Willingness to Learn"
+            ],
+            "explicit_skills": [
+                "Python",
+                "HTML",
+                "CSS",
+                "Communication",
+                "Willingness to Learn"
+            ],
+            "inferred_skills": [],
+            "skill_records": [
+                {
+                    "category": "Evaluation Skills",
+                    "skills": [
+                        "Python",
+                        "HTML",
+                        "CSS",
+                        "Communication",
+                        "Willingness to Learn"
+                    ]
+                }
+            ],
+            "skill_evidence": [
+                {
+                    "skill": "Python",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "HTML",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "CSS",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Communication",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Willingness to Learn",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                }
+            ],
+            "education": [
+                {
+                    "qualification": "Bachelor of Science in Computer Science",
+                    "dates": "August 2023 - May 2027",
+                    "institution": "Synthetic Evaluation University",
+                    "result": ""
+                }
+            ],
+            "experience": [],
+            "projects": [],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 5,
+                "explicit_skills": 5,
+                "inferred_skills": 0,
+                "education_records": 1,
+                "experience_records": 0,
+                "projects": 0,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    },
+    {
+        "profile_id": "P08",
+        "profile_name": "Unrelated Skills Student",
+        "competency_level": "negative_control",
+        "expected_domains": [],
+        "evaluation_notes": "Tests soft-skill dominance and misleading technical recommendations. Suitable individual roles require manual review.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P08",
+            "resume_id": "evaluation-resume-P08",
+            "professional_summary": "Unrelated Skills Student",
+            "location": null,
+            "skills": [
+                "Communication",
+                "Teamwork",
+                "Microsoft Word",
+                "Customer Service",
+                "Event Planning"
+            ],
+            "explicit_skills": [
+                "Communication",
+                "Teamwork",
+                "Microsoft Word",
+                "Customer Service",
+                "Event Planning"
+            ],
+            "inferred_skills": [],
+            "skill_records": [
+                {
+                    "category": "Evaluation Skills",
+                    "skills": [
+                        "Communication",
+                        "Teamwork",
+                        "Microsoft Word",
+                        "Customer Service",
+                        "Event Planning"
+                    ]
+                }
+            ],
+            "skill_evidence": [
+                {
+                    "skill": "Communication",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Teamwork",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Microsoft Word",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Customer Service",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                },
+                {
+                    "skill": "Event Planning",
+                    "sources": [
+                        {
+                            "source": "explicit_skill",
+                            "detail": "Evaluation Skills"
+                        }
+                    ]
+                }
+            ],
+            "education": [
+                {
+                    "qualification": "Bachelor of Arts in English Literature",
+                    "dates": "August 2023 - May 2027",
+                    "institution": "Synthetic Evaluation University",
+                    "result": ""
+                }
+            ],
+            "experience": [],
+            "projects": [],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 5,
+                "explicit_skills": 5,
+                "inferred_skills": 0,
+                "education_records": 1,
+                "experience_records": 0,
+                "projects": 0,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    },
+    {
+        "profile_id": "P09",
+        "profile_name": "Empty Evaluation Profile",
+        "competency_level": "boundary_test",
+        "expected_domains": [],
+        "evaluation_notes": "Expected query generation to reject insufficient career-related information.",
+        "profile": {
+            "candidate_id": "evaluation-candidate-P09",
+            "resume_id": "evaluation-resume-P09",
+            "professional_summary": "Empty Evaluation Profile",
+            "location": null,
+            "skills": [],
+            "explicit_skills": [],
+            "inferred_skills": [],
+            "skill_records": [],
+            "skill_evidence": [],
+            "education": [],
+            "experience": [],
+            "projects": [],
+            "certifications": [],
+            "awards": [],
+            "languages": [],
+            "profile_statistics": {
+                "total_skills": 0,
+                "explicit_skills": 0,
+                "inferred_skills": 0,
+                "education_records": 0,
+                "experience_records": 0,
+                "projects": 0,
+                "certifications": 0,
+                "awards": 0
+            }
+        }
+    }
+]

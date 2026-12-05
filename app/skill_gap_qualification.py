@@ -204,6 +204,14 @@ def is_qualification_boilerplate(statement):
     if not text:
         return False
 
+    # Standalone compensation and geographic pay-band labels are not qualifications.
+    if re.fullmatch(r'\$[\d,.]+(?:\s*[–—-]\s*\$?[\d,.]+)?\s*(?:USD)?', text, re.I):
+        return True
+    if (text == 'WA' or re.fullmatch(r'[A-Z]{2}(?:\s*,\s*[A-Z]{2})+', text)) or text.casefold() == 'all other states':
+        return True
+    if re.fullmatch(r'(?:Please (?:read more about our benefits offerings|review our Flex First remote work policy) here|For US based candidates, the base pay ranges for a successful candidate are listed below|Instacart provides highly market-competitive compensation and benefits in each location where our employees work|This role is remote and the base pay range for a successful candidate is dependent on their permanent work location)[.!]?', text, re.I):
+        return True
+
     # Preserve independent candidate requirements,
     # including requirements embedded in employer text.
     if INDEPENDENT_REQUIREMENT_PATTERN.search(text):
@@ -1084,9 +1092,13 @@ def classify_job_qualifications(
             "non-empty strings."
         )
 
-    qualifications = unique_texts(
-        raw_qualifications
-    )
+    qualifications = []
+    seen = set()
+    for statement in unique_texts(raw_qualifications):
+        key = statement.rstrip(". ").casefold()
+        if key not in seen:
+            seen.add(key)
+            qualifications.append(statement)
 
     gaps = []
     delegated = []

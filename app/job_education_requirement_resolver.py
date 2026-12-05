@@ -1,4 +1,4 @@
-﻿import re
+import re
 
 
 MANDATORY_SECTION_PATTERN = re.compile(
@@ -39,14 +39,6 @@ def resolve_education_requirement(job):
     """Recover narrowly defined mandatory education criteria."""
 
     existing = job.get("education_requirements")
-
-    if isinstance(existing, str) and existing.strip():
-        return {
-            "requirement": existing.strip(),
-            "source": "structured_education_requirements",
-            "mandatory": None,
-            "strict_degree_level": None,
-        }
 
     description = job.get("job_description") or ""
 
@@ -128,6 +120,14 @@ def resolve_education_requirement(job):
                 "mandatory": True,
                 "strict_degree_level": "doctorate",
             }
+
+    if isinstance(existing, str) and existing.strip():
+        return {
+            "requirement": existing.strip(),
+            "source": "structured_education_requirements",
+            "mandatory": None,
+            "strict_degree_level": None,
+        }
 
     return {
         "requirement": None,

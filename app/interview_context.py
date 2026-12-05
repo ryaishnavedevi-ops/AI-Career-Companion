@@ -220,6 +220,7 @@ def collect_student_skills(profile, evidence_store):
         student_skills.append({
             "skill": skill,
             "explicitly_listed": key in explicit_skills,
+            "practical_support": any(isinstance(s, dict) and s.get("source") in {"project_technology", "project_description", "experience"} and s.get("detail") for s in sources),
             "evidence_ids": list(
                 dict.fromkeys(evidence_ids)
             ),
@@ -756,7 +757,8 @@ def collect_preparation_topics(
         supported = {item["skill"].casefold() for item in student_skills}
         explicit = {item["skill"].casefold() for item in student_skills
                     if item["explicitly_listed"]}
-        selected = min(keys, key=lambda key: (key not in explicit, key not in supported, keys.index(key)))
+        practical = {item["skill"].casefold() for item in student_skills if item.get("practical_support")}
+        selected = min(keys, key=lambda key: (key not in practical, key not in explicit, key not in supported, keys.index(key)))
         members = [topics[key] for key in keys]
         priority = min((item["priority"] for item in members), key=PRIORITY_ORDER.get)
         ids = [record["evidence_id"]] + [eid for item in members for eid in item["evidence_ids"]]

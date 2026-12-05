@@ -150,8 +150,12 @@ def collect_analysis_gaps(
         comparison,
     )
 
+    # Suppress only exact duplicate education clauses, not mixed requirements.
+    def clause_key(value):
+        return " ".join(value.casefold().rstrip(". ").split())
     gaps.extend(
-        qualification_result["gaps"]
+        gap for gap in qualification_result["gaps"]
+        if education_gap is None or clause_key(gap.requirement) != clause_key(education_gap.requirement)
     )
 
     gaps.extend(
@@ -205,8 +209,10 @@ def build_skill_gap_summary(
 
     eligibility_review = (
         mandatory_mismatch
+        or any(components[name].get("status") == "mismatch" or (components[name].get("status") != "not_specified" and components[name].get("match_ratio") is None) for name in ("education", "experience"))
         or any(
             gap.component == "additional_eligibility"
+            or (gap.component == "education" and gap.requirement_level == "required" and gap.evidence_status in ("missing_evidence", "unverified", "partial_evidence"))
             for gap in gaps
         )
     )

@@ -41,6 +41,8 @@ app.include_router(recommendations.router)
 app.include_router(skill_gap.router)
 app.include_router(applications.router)
 app.include_router(interviews.router)
+from .routes import conversations
+app.include_router(conversations.router)
 
 
 @app.get("/")

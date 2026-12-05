@@ -194,7 +194,7 @@ def build_record_paragraph(items, introduction):
             )
         else:
             sentence = (
-                f'My resume includes "{statement}".'
+                f'"{statement}".'
             )
 
         statements.append(sentence)
@@ -207,7 +207,7 @@ def build_record_paragraph(items, introduction):
     else:
         text = (
             introduction.rstrip(":")
-            + ". "
+            + ": "
             + " ".join(statements)
         )
 

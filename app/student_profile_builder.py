@@ -228,6 +228,27 @@ def build_student_profile(
         award_lines
     )
 
+    # AI extraction can return complete records instead of legacy text lines.
+    def records(section):
+        return [r for r in extracted_data.get(section, []) if isinstance(r, dict)] if isinstance(extracted_data.get(section), list) else []
+
+    def texts(value):
+        if isinstance(value, str):
+            return [value.strip()] if value.strip() else []
+        if isinstance(value, list):
+            return [v.strip() for v in value if isinstance(v, str) and v.strip()]
+        return []
+
+    def text(value):
+        return " ".join(texts(value))
+
+    for r in records("education"):
+        education_records.append({"qualification": text(r.get("degree") or r.get("qualification")), "dates": text(r.get("dates") or r.get("duration")), "institution": text(r.get("institution")), "result": str(r.get("result") or r.get("cgpa") or r.get("percentage") or "")})
+    for r in records("projects"):
+        project_records.append({"title": text(r.get("title")), "category": text(r.get("category") or r.get("type")), "technologies": texts(r.get("technologies")), "description": texts(r.get("description") or r.get("details")), "link": text(r.get("link")) or None})
+    for r in records("experience"):
+        experience_records.append({"company": text(r.get("company")), "role": text(r.get("role")), "duration": text(r.get("duration")), "details": text(r.get("type")), "responsibilities": texts(r.get("responsibilities") or r.get("details"))})
+
     skill_evidence = build_skill_evidence(
         skill_records,
         project_records,

@@ -1,4 +1,5 @@
 
+from app.internship_integrity import is_quarantined
 import json
 import time
 
@@ -40,6 +41,7 @@ class JobRetriever:
         }
 
         self.validate_index()
+        self.quarantined_job_ids = {key for key, job in self.jobs.items() if is_quarantined(job)}
 
         self.client = create_client()
 
@@ -173,6 +175,8 @@ class JobRetriever:
         for index in ranked_indices:
             chunk = self.chunks[index]
             job_id = chunk["job_id"]
+            if job_id in self.quarantined_job_ids:
+                continue
             score = float(scores[index])
 
             if job_id not in job_results:

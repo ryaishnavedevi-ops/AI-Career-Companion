@@ -27,6 +27,12 @@ TECHNICAL_QUESTION_BANK = {
         ],
     },
 
+    "software development": {
+        "beginner": ["How would you test a small application before releasing it?", "Why is version control useful in a team project?"],
+        "intermediate": ["How would you investigate a bug that appears only after deployment?", "How would you design and test a small API feature?", "How would you review a change before merging it?"],
+        "advanced": ["How would you plan a safe rollout of a breaking API change?", "How would you diagnose a regression across multiple services?"],
+        "concepts": ["Testing and debugging", "Version control", "API contracts", "Deployment and rollback"],
+    },
     "java": {
         "beginner": [
             "What are the main principles of object-oriented programming in Java?",

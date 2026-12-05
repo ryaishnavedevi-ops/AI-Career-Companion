@@ -15,6 +15,15 @@ from app.interview_question_bank import (
 # ---------------------------------------------------------
 
 TECHNICAL_GUIDANCE = {
+    "software development": [
+        {"keywords": ("bug", "deployment"), "key_points": ["Reproduce the failure", "Compare environments and logs", "Isolate the change", "Verify a fix with regression tests"], "practice": ["Debug a deliberately broken local application."], "mistakes": ["Changing several variables at once."]},
+        {"keywords": ("api feature",), "key_points": ["Request and response contract", "Input validation", "Success and error tests"], "practice": ["Design and test a small endpoint."], "mistakes": ["Testing only the happy path."]},
+        {"keywords": ("merging",), "key_points": ["Review the diff", "Check tests and edge cases", "Check compatibility and security"], "practice": ["Review a sample pull request."], "mistakes": ["Approving without checking behavior."]},
+    ],
+    "java": [
+        {"keywords": ("interface", "abstract class"), "key_points": ["Interface contracts", "Shared implementation and state", "Multiple interface implementation", "Composition versus inheritance"], "practice": ["Implement a small interface and abstract base class."], "mistakes": ["Assuming interfaces cannot contain default methods."]},
+        {"keywords": ("arraylist", "hashmap"), "key_points": ["Ordered indexed collection versus key-value mapping", "Lookup and insertion trade-offs", "Equality and hashing"], "practice": ["Implement indexed and keyed lookups."], "mistakes": ["Assuming HashMap preserves insertion order."]},
+    ],
     "docker": [
         {
             "keywords": ("containerize",),

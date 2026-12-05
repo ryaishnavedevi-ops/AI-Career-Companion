@@ -11,7 +11,7 @@ DEGREE_PATTERNS = {
     "masters": r"\b(?:master(?:'s|s)?|m\.?sc\.?|m\.?s\.?|m\.?tech\.?|mba)\b",
     "bachelors": r"\b(?:bachelor(?:'s|s)?|b\.?sc\.?|b\.?s\.?|b\.?tech\.?|undergraduate)\b",
     "associate": r"\bassociate(?:'s|s)?\b",
-    "secondary": r"\b(?:high school|secondary school|ged)\b",
+    "secondary": r"\b(?:high school|higher secondary education|secondary school|ged)\b",
 }
 
 

@@ -1,3 +1,5 @@
+from app.internship_integrity import require_clean, InternshipIntegrityError
+from app.internship_normalizer import normalize_internship
 import logging
 import json
 
@@ -65,7 +67,9 @@ def load_selected_internship(job_id):
             "Duplicate internship identifiers found."
         )
 
-    return matches[0] if matches else None
+    if matches:
+        require_clean(matches[0])
+    return normalize_internship(matches[0]) if matches else None
 
 
 @router.post(
@@ -170,6 +174,9 @@ def analyze_internship_skill_gap(
         job = load_selected_internship(
             request.job_id
         )
+
+    except InternshipIntegrityError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     except (OSError, ValueError):
 

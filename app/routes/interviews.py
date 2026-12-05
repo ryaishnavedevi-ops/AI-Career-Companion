@@ -1,3 +1,6 @@
+from app.internship_integrity import InternshipIntegrityError
+
+from ..resume_evidence_normalizer import normalize_resume_evidence
 
 import logging
 
@@ -142,6 +145,9 @@ def generate_internship_interview(
             request.job_id
         )
 
+    except InternshipIntegrityError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
     except (OSError, ValueError) as exc:
         logger.exception(
             "Unable to load internship dataset"
@@ -165,7 +171,7 @@ def generate_internship_interview(
     try:
         result = generate_interview_preparation(
             profile=profile,
-            extracted_data=extraction.extracted_data,
+            extracted_data=normalize_resume_evidence(extraction.extracted_data),
             job=job,
             difficulty=request.difficulty,
             question_count=request.question_count,

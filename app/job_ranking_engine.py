@@ -1,3 +1,5 @@
+from app.internship_integrity import is_quarantined
+from app.internship_normalizer import normalize_internship
 from app.job_retrieval_config import (
     DEFAULT_TOP_K_PER_QUERY,
     DEFAULT_MAX_CANDIDATES,
@@ -80,7 +82,9 @@ def rank_job_candidates(
 
     for candidate in candidates:
 
-        job = candidate["job"]
+        if is_quarantined(candidate["job"]):
+            continue
+        job = normalize_internship(candidate["job"])
         job_id = job.get("job_id")
 
         if not job_id:

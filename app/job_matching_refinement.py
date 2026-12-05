@@ -75,6 +75,22 @@ def enrich_student_profile(profile):
             programming_evidence
         )
 
+    # A language used in a project or experience supports general programming,
+    # but does not establish proficiency in other languages.
+    practical = []
+    for record in evidence:
+        if record.get("skill", "").casefold() in PROGRAMMING_LANGUAGES:
+            for source in record.get("sources", []):
+                if source.get("source") in {"project_technology", "project_description", "experience"} and source.get("detail"):
+                    if source not in practical:
+                        practical.append(deepcopy(source))
+    if practical:
+        record = next((r for r in evidence if r.get("skill", "").casefold() == "programming"), None)
+        if record is None:
+            evidence.append({"skill": "Programming", "sources": practical})
+        else:
+            record["sources"].extend(x for x in practical if x not in record["sources"])
+
     if {
         "html",
         "css",
