@@ -1308,3 +1308,20 @@ python -m evaluation.test_interview_agent
 - Live Gemini enhancement remains unverified.
 - Generated results are session-based.
 - Interactive mock interviews are deferred optional features.
+
+## Milestone 4 — Application Tracking, Validation and Final Documentation
+
+Milestone 4 adds a candidate-scoped SQLite application tracker with catalog and manual entries, ten lifecycle stages, notes, deadline/interview/follow-up dates, outcome tracking, search and filters, dashboard reminders and explicitly saved reviewed resume and cover letter drafts. Recommendation and career assistant cards can save roles directly. The existing dataset and vector index are not regenerated.
+
+Run the local backend and frontend using the existing instructions. Open **Application Tracker** in the sidebar. Reminders are displayed in the dashboard; no email or background notification service is configured.
+
+New validation:
+```powershell
+python -m evaluation.verify_m4 --require-full-index --frontend
+# Optional: live query embedding smoke test (consumes Gemini quota)
+python -m evaluation.m4_live_smoke
+```
+
+Documentation: [Technical documentation](docs/M4_TECHNICAL_DOCUMENTATION.md), [Final report](docs/M4_FINAL_REPORT.md), [Demonstration guide](docs/M4_FINAL_DEMONSTRATION.md).
+
+The M4 patch was verified against the M3 source archive, archived catalog/chunk metadata and synthetic external-service fixtures. The Windows verification run passed all 47 checks, including the original index and historical eligibility regression. All six protected files remained unchanged. The system remains a local prototype; candidate IDs are not authentication, catalog availability is unverified, and applications are never submitted automatically.

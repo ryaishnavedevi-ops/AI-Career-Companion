@@ -1,3 +1,4 @@
+import TrackerSave from "./TrackerSave";
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, Send, LoaderCircle, RotateCcw } from "lucide-react";
 
@@ -10,10 +11,11 @@ async function readResponse(response) {
   return data;
 }
 function StructuredResult({ result }) {
+  const [reviewed, setReviewed] = useState(false);
   if (result.status !== "success") return null;
   const d = result.data || {};
   if (result.tool === "application" && d.validation?.passed === true) {
-    return <details className="rounded-xl border border-slate-200 p-3 text-sm"><summary className="cursor-pointer font-semibold">Application drafts — review before sending</summary>{[["Cover letter", d.cover_letter], ["Tailored resume", d.tailored_resume]].map(([label, draft]) => draft?.plain_text && <section key={label} className="mt-3"><h4 className="font-semibold">{label}</h4><p className="mt-1 whitespace-pre-wrap break-words">{draft.plain_text}</p></section>)}</details>;
+    return <details className="rounded-xl border border-slate-200 p-3 text-sm"><summary className="cursor-pointer font-semibold">Application drafts — review before sending</summary>{[["Cover letter", d.cover_letter], ["Tailored resume", d.tailored_resume]].map(([label, draft]) => draft?.plain_text && <section key={label} className="mt-3"><h4 className="font-semibold">{label}</h4><p className="mt-1 whitespace-pre-wrap break-words">{draft.plain_text}</p></section>)}<label className="mt-3 flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)}/> I reviewed both drafts for accuracy.</label><div className="mt-2"><TrackerSave candidateId={d.candidate_id} jobId={d.job_id} disabled={!reviewed} materials={{resume_id:d.resume_id, tailored_resume:d.tailored_resume?.plain_text, cover_letter:d.cover_letter?.plain_text}} /></div></details>;
   }
   if (result.tool === "interview" && d.validation?.passed === true) {
     return <details className="rounded-xl border border-slate-200 p-3 text-sm"><summary className="cursor-pointer font-semibold">Full interview practice ({d.questions?.length || 0} questions)</summary>{d.questions?.map((q, i) => <section key={q.question_id} className="mt-3 border-t pt-2"><h4 className="font-semibold">{i + 1}. {q.question}</h4><p>{q.guidance?.answer_approach}</p><ul className="list-disc pl-5">{q.guidance?.key_points?.map((point, j) => <li key={j}>{point}</li>)}</ul></section>)}<h4 className="mt-3 font-semibold">Revision topics</h4><ul className="list-disc pl-5">{d.revision_topics?.map((t, i) => <li key={i}>{t.topic} — {t.priority}</li>)}</ul></details>;
@@ -32,6 +34,7 @@ function AssistantMessage({ data, onAsk, busy }) {
         <p className="text-xs text-violet-700">#{index + 1}{data.active_job_id === job.job_id ? " · Active" : ""}</p>
         <p className="font-semibold break-words">{job.job_title}</p><p className="text-sm text-slate-600">{job.company}</p>
         <button type="button" disabled={busy} onClick={() => onAsk(`Explain my match for job ID ${job.job_id}`)} className="mt-2 text-sm font-semibold text-violet-700 disabled:opacity-50">Explain match</button>
+        <div className="mt-2"><TrackerSave candidateId={data.candidate_id} jobId={job.job_id} /></div>
       </article>)}
     </div>}
     {data.tool_results?.map((r, i) => <StructuredResult key={i} result={r}/>)}

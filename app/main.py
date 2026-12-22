@@ -41,14 +41,15 @@ app.include_router(recommendations.router)
 app.include_router(skill_gap.router)
 app.include_router(applications.router)
 app.include_router(interviews.router)
-from .routes import conversations
+from .routes import conversations, tracker
 app.include_router(conversations.router)
+app.include_router(tracker.router)
 
 
 @app.get("/")
 def home():
     return {
         "message": "AI Career Companion API is running",
-        "milestone": "M3.2 - Application Customization Agent",
+        "milestone": "M4 - Application Tracking and System Validation",
         "status": "success",
     }

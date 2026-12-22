@@ -168,6 +168,15 @@ class JobRetriever:
 
         scores = np.clip(scores, -1.0, 1.0)
 
+        return self.rank_scores(scores, top_k)
+
+    def rank_scores(self, scores, top_k):
+        """Materialize evidence only for the winning distinct jobs.
+
+        The first ranked chunk for each job fixes its score, so later new
+        jobs cannot enter the top-k. Still scan later chunks for the best
+        three evidence chunks of every selected job.
+        """
         ranked_indices = np.argsort(-scores)
 
         job_results = {}
@@ -180,6 +189,8 @@ class JobRetriever:
             score = float(scores[index])
 
             if job_id not in job_results:
+                if len(job_results) >= top_k:
+                    continue
                 job = self.jobs[job_id]
 
                 job_results[job_id] = {
@@ -205,13 +216,9 @@ class JobRetriever:
                     "text": chunk["text"]
                 })
 
-        ranked_jobs = sorted(
-            job_results.values(),
-            key=lambda item: item["semantic_score"],
-            reverse=True
-        )
-
-        return ranked_jobs[:top_k]
+        # Insertion order is already descending by best chunk score,
+        # including the original sort's tie order.
+        return list(job_results.values())
 
 
 def main():

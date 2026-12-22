@@ -16,6 +16,7 @@ import {
 
 import SkillGapAnalysis from "./SkillGapAnalysis";
 import ApplicationCustomization from "./ApplicationCustomization";
+import TrackerSave from "./TrackerSave";
 import InterviewPreparation from "./InterviewPreparation";
 
 function formatScore(value) {
@@ -890,6 +891,7 @@ export default function Recommendations() {
               {recommendations.map((item) => (
                 <div key={item.job_id}>
                   <RecommendationCard item={item} />
+                  <div className="my-2"><TrackerSave candidateId={candidateId} jobId={item.job_id} /></div>
 
                   <SkillGapAnalysis
                     key={`${candidateId}-${resumeId}-${item.job_id}`}

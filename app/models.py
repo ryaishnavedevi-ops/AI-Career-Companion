@@ -102,3 +102,37 @@ class ResumeExtraction(Base):
         DateTime,
         default=current_time
     )
+
+
+# Milestone 4: a new table; existing candidate/resume rows are not migrated.
+from sqlalchemy import Date, Text, UniqueConstraint, Index
+
+
+class TrackedApplication(Base):
+    __tablename__ = "tracked_applications"
+    __table_args__ = (
+        UniqueConstraint("candidate_id", "job_id", name="uq_tracker_candidate_job"),
+        Index("ix_tracker_candidate_status", "candidate_id", "status"),
+    )
+
+    application_id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    candidate_id = Column(String(36), ForeignKey("candidates.candidate_id"), nullable=False)
+    job_id = Column(String(100), nullable=True)
+    company = Column(String(255), nullable=False)
+    job_title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=False, default="")
+    source_url = Column(Text, nullable=True)
+    status = Column(String(40), nullable=False, default="saved")
+    application_date = Column(Date, nullable=True)
+    deadline = Column(Date, nullable=True)
+    interview_date = Column(Date, nullable=True)
+    interview_status = Column(String(30), nullable=False, default="none")
+    interview_outcome = Column(Text, nullable=False, default="")
+    follow_up_date = Column(Date, nullable=True)
+    notes = Column(Text, nullable=False, default="")
+    material_resume_id = Column(String(36), ForeignKey("resumes.resume_id"), nullable=True)
+    tailored_resume = Column(Text, nullable=True)
+    cover_letter = Column(Text, nullable=True)
+    materials_saved_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, nullable=False, default=current_time)
+    updated_at = Column(DateTime, nullable=False, default=current_time, onupdate=current_time)

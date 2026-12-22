@@ -1,3 +1,4 @@
+import TrackerSave from "./TrackerSave";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -731,6 +732,12 @@ export default function ApplicationCustomization({
 
                 </label>
 
+                <div className="mt-3">
+                  <TrackerSave candidateId={candidateId} jobId={jobId}
+                    disabled={!reviewed || !resumeText.trim() || !letterText.trim()}
+                    materials={{ resume_id: resumeId, tailored_resume: resumeText, cover_letter: letterText }} />
+                </div>
+
                 {reviewed && (
                   <p className="mt-3 text-xs font-medium text-emerald-700">
                     Student review acknowledged for the current drafts.
@@ -738,8 +745,8 @@ export default function ApplicationCustomization({
                 )}
 
                 <p className="mt-3 text-xs leading-5 text-slate-500">
-                  Edits are temporary and are not saved to the database.
-                  Copy your reviewed materials before leaving this page.
+                  Save reviewed materials to keep a copy in Application Tracker.
+                  If you edit either draft, review and save both again before leaving.
                 </p>
 
               </div>

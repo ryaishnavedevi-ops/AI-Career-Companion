@@ -7,7 +7,7 @@ RULES = {
     'explain_match': r'\bwhy\b.{0,100}\b(?:match|fit|suitable|rank|recommended|qualified)\b|\b(?:explain|how good is)\b.{0,60}\bmatch\b',
     'analyze_skill_gap': r'\b(?:skill gaps?|missing skills?|skills? (?:am i missing|do i lack)|what am i missing|skills? (?:i am|i.m) missing)\b',
     'improvement_plan': r'\b(?:what|which)\b.{0,60}\b(?:projects?|skills?)\b.{0,60}\b(?:build|learn|improve|develop)\b|\b(?:improvement plan|learning plan|improve my skills|improve my employability)\b',
-    'customize_resume': r'\b(?:tailor|customize|customise|adapt|rewrite|optimize|update)\b.{0,60}\b(?:resume|cv)\b',
+    'customize_resume': r'\b(?:tailor(?:ed)?|customiz(?:e|ed)|customis(?:e|ed)|adapt|rewrite|optimize|update)\b.{0,60}\b(?:resume|cv)\b',
     'generate_cover_letter': r'\bcover letter\b|\b(?:help me apply|how (?:do|can) i apply|apply for)\b',
     'prepare_interview': r'\b(?:interviews?|interviewing)\b',
     'job_information': r'\b(?:requirements?|qualifications?|responsibilities|job description|work mode|location|eligibility|tell me more|more (?:about|details)|details about)\b',
@@ -92,7 +92,9 @@ def resolve_references(message, context, catalog=(), *, multiple=False):
             if any(key in ids for key in matches):
                 continue
             if len(matches) != 1:
-                return [], f'Multiple internships match {company}. Please specify the job title or recommendation number.'
+                choices = list(dict.fromkeys(refs[key].job_title for key in matches))
+                options = '; '.join(choices[:5])
+                return [], f'Multiple internships match {company}. Please specify the job title or recommendation number. Options: {options}.'
             add(matches[0])
     if not ids and re.search(r'\b(?:those two|both internships|both roles)\b', text):
         if len(context.discussed_internships) == 2:
