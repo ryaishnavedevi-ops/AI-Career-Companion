@@ -3,6 +3,11 @@
 
 An AI-powered career companion designed to help students with internship applications, resume analysis, skill gap identification, and interview preparation.
 
+[📖 README](README.md) | [⚖️ MIT License](LICENSE) | [🚀 Deployment](Deployment.md)
+
+---
+
+
 ## Project Objectives
 
 - Analyze student resumes.
